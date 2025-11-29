@@ -1,0 +1,14 @@
+from flask import Flask, jsonify
+
+app = Flask(__name__)
+
+@app.route('/orders')
+def get_orders():
+    orders = [
+        {"id": 101, "item": "Laptop", "price": 1200},
+        {"id": 102, "item": "Mouse", "price": 20}
+    ]
+    return jsonify(orders)
+
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=5000)

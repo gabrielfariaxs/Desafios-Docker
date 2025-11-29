@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  users_service:
+    build: ./users_service
+    networks:
+      - app-network
+
+  orders_service:
+    build: ./orders_service
+    networks:
+      - app-network
+
+  gateway:
+    build: ./gateway
+    ports:
+      - "8080:80"
+    depends_on:
+      - users_service
+      - orders_service
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
